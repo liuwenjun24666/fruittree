@@ -1,0 +1,161 @@
+========================================
+训练集和验证集划分说明
+========================================
+
+【划分方式】
+  留一法交叉验证 (Leave-One-Out Cross Validation)
+
+【具体划分】
+  你有7个点云文件:
+    1. sfm1_seg.ply
+    2. sfm2_seg.ply
+    3. sfm3_seg.ply
+    4. sfm4_seg.ply
+    5. sfm5_seg.ply
+    6. sfm6_seg.ply
+    7. sfm7_seg.ply
+
+  通过 --test_tree 参数指定验证集:
+
+  --test_tree 1:
+    验证集: sfm1_seg.ply
+    训练集: sfm2, sfm3, sfm4, sfm5, sfm6, sfm7 (6个)
+
+  --test_tree 2:
+    验证集: sfm2_seg.ply
+    训练集: sfm1, sfm3, sfm4, sfm5, sfm6, sfm7 (6个)
+
+  --test_tree 3:
+    验证集: sfm3_seg.ply
+    训练集: sfm1, sfm2, sfm4, sfm5, sfm6, sfm7 (6个)
+
+  ... 以此类推
+
+【你刚才的训练】
+  命令: python main_FruitTree.py --test_tree 2 --mode train
+  
+  验证集: sfm2_seg.ply (第2个点云)
+  训练集: sfm1, sfm3, sfm4, sfm5, sfm6, sfm7 (6个点云)
+  
+  结果:
+    - 训练集准确率: 99%
+    - 验证集准确率: 98.6%
+    - 验证集Mean IoU: 72.6%
+
+【为什么用留一法】
+  ✓ 数据少(只有7个)，充分利用每个样本
+  ✓ 每个点云都会被用作验证集一次
+  ✓ 可以评估模型的泛化能力
+
+【完整交叉验证流程】
+  训练7次，每次用不同的点云做验证:
+  
+  python main_FruitTree.py --test_tree 1 --mode train
+  python main_FruitTree.py --test_tree 2 --mode train
+  python main_FruitTree.py --test_tree 3 --mode train
+  python main_FruitTree.py --test_tree 4 --mode train
+  python main_FruitTree.py --test_tree 5 --mode train
+  python main_FruitTree.py --test_tree 6 --mode train
+  python main_FruitTree.py --test_tree 7 --mode train
+  
+  最后计算7次结果的平均值
+
+========================================
+可视化问题解决方案
+========================================
+
+【问题原因】
+  批处理脚本中使用了延迟变量扩展(!variable!)
+  但没有启用 setlocal enabledelayedexpansion
+
+【已修复】
+  ✓ 模型预测.bat - 已添加 setlocal enabledelayedexpansion
+  ✓ 生成可视化.bat - 新建的简化版脚本
+
+【使用方法】
+
+方式1: 使用简化版脚本（推荐）
+  双击运行: 生成可视化.bat
+  
+  功能:
+    - 自动查找最新测试结果
+    - 自动匹配原始文件
+    - 生成可视化文件
+    - 可选择打开方式
+
+方式2: 使用完整版脚本
+  双击运行: 模型预测.bat
+  选择: 1 (自动测试)
+  
+  功能:
+    - 运行模型测试
+    - 自动生成可视化
+    - 一站式完成
+
+方式3: 手动生成
+  python 投影预测结果.py \
+    --original original_ply/sfm2_seg.ply \
+    --prediction test/Log_xxx/val_preds/sfm2_seg.ply \
+    --output test/Log_xxx/val_preds/sfm2_seg_visual.ply
+
+【文件说明】
+
+预测文件 (sfm2_seg.ply):
+  - 只包含预测标签
+  - 没有坐标和颜色
+  - 无法直接可视化
+
+可视化文件 (sfm2_seg_visual.ply):
+  - 包含原始坐标
+  - 包含预测标签
+  - 包含真实标签
+  - 可以用CloudCompare查看
+
+【查看可视化】
+
+使用CloudCompare:
+  1. 打开 sfm2_seg_visual.ply
+  2. 查看 "pred" 字段 (预测标签)
+  3. 查看 "label" 字段 (真实标签)
+  4. 对比两者差异
+
+颜色含义:
+  - 0 (红色): 果实
+  - 1 (绿色): 果树
+  - 2 (蓝色): 背景
+
+========================================
+当前测试结果位置
+========================================
+
+【测试结果目录】
+  test/Log_2026-03-09_12-42-41/val_preds/
+
+【包含文件】
+  - sfm2_seg.ply (预测标签)
+  - sfm2_seg_visual.ply (可视化文件，如果已生成)
+
+【如何查看】
+  1. 运行: 生成可视化.bat
+  2. 或直接打开文件夹: test/Log_2026-03-09_12-42-41/val_preds/
+
+========================================
+下一步建议
+========================================
+
+1. 生成可视化文件
+   运行: 生成可视化.bat
+
+2. 查看预测效果
+   用CloudCompare打开可视化文件
+   重点查看果实的分类情况
+
+3. 如果果实分类不理想
+   - 修改果实权重为 10.0
+   - 重新训练
+   - 再次测试
+
+4. 完整交叉验证（可选）
+   训练和测试所有7个点云
+   计算平均IoU
+

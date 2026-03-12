@@ -1,0 +1,283 @@
+{
+  "timestamp": "2026-03-09 14:37:32",
+  "folder": "data/pointcloud_seg",
+  "metrics": {
+    "basic_stats": {
+      "total_files": 8,
+      "total_points": 6715247,
+      "total_volume_m3": 45.11790359919787,
+      "avg_points_per_file": 839405.875,
+      "avg_density_points_per_m3": 148837.74431663504
+    },
+    "label_distribution": {
+      "fruit": {
+        "count": 1391965,
+        "percentage": 20.728425923871452
+      },
+      "tree": {
+        "count": 2187886,
+        "percentage": 32.580871559899435
+      },
+      "background": {
+        "count": 3135396,
+        "percentage": 46.69070251622911
+      }
+    },
+    "quality_scores": {
+      "quantity_score": 20.0,
+      "balance_score": 89.27157407612854,
+      "fruit_sample_score": 100.0,
+      "overall_score": 64.78147222283856
+    },
+    "requirements": {
+      "min_files_required": 20,
+      "recommended_files": 50,
+      "ideal_files": 100,
+      "current_files": 8,
+      "files_needed": 12,
+      "ideal_fruit_percentage": "5-15%",
+      "current_fruit_percentage": "20.73%",
+      "fruit_points_needed": 0
+    }
+  },
+  "files": [
+    {
+      "filename": "sfm1_seg.ply",
+      "total_points": 1073296,
+      "volume_m3": 8.082385805584341,
+      "density_points_per_m3": 132794.4527540903,
+      "bbox": {
+        "x_min": -1.678946614265442,
+        "x_max": 1.3733336925506592,
+        "y_min": -1.040271282196045,
+        "y_max": 0.38981136679649353,
+        "z_min": 0.02080492116510868,
+        "z_max": 1.872434139251709
+      },
+      "labels": {
+        "0": {
+          "name": "fruit",
+          "count": 14648,
+          "percentage": 1.3647679670845694
+        },
+        "1": {
+          "name": "tree",
+          "count": 271789,
+          "percentage": 25.32283731608056
+        },
+        "2": {
+          "name": "background",
+          "count": 786859,
+          "percentage": 73.31239471683487
+        }
+      }
+    },
+    {
+      "filename": "sfm2_seg.ply",
+      "total_points": 1207458,
+      "volume_m3": 2.790989869159402,
+      "density_points_per_m3": 432627.1525892946,
+      "bbox": {
+        "x_min": -1.3542817831039429,
+        "x_max": 1.0235908031463623,
+        "y_min": -0.5672178268432617,
+        "y_max": 0.2574772834777832,
+        "z_min": 0.30381956696510315,
+        "z_max": 1.7270534038543701
+      },
+      "labels": {
+        "0": {
+          "name": "fruit",
+          "count": 8305,
+          "percentage": 0.6878086028665179
+        },
+        "1": {
+          "name": "tree",
+          "count": 620890,
+          "percentage": 51.4212502629491
+        },
+        "2": {
+          "name": "background",
+          "count": 578263,
+          "percentage": 47.89094113418438
+        }
+      }
+    },
+    {
+      "filename": "sfm3_seg.ply",
+      "total_points": 1331410,
+      "volume_m3": 7.068299718484813,
+      "density_points_per_m3": 188363.54611818952,
+      "bbox": {
+        "x_min": -0.9578930139541626,
+        "x_max": 1.827280044555664,
+        "y_min": -0.47874701023101807,
+        "y_max": 1.2380919456481934,
+        "z_min": 0.27119699120521545,
+        "z_max": 1.7493970394134521
+      },
+      "labels": {
+        "0": {
+          "name": "fruit",
+          "count": 18267,
+          "percentage": 1.3720041159372394
+        },
+        "1": {
+          "name": "tree",
+          "count": 635851,
+          "percentage": 47.757715504615405
+        },
+        "2": {
+          "name": "background",
+          "count": 677292,
+          "percentage": 50.87028037944735
+        }
+      }
+    },
+    {
+      "filename": "sfm4_seg.ply",
+      "total_points": 427131,
+      "volume_m3": 3.851024055539803,
+      "density_points_per_m3": 110913.61514233088,
+      "bbox": {
+        "x_min": -0.7873340249061584,
+        "x_max": 0.9839699864387512,
+        "y_min": -0.37046000361442566,
+        "y_max": 1.2332550287246704,
+        "z_min": 0.48322999477386475,
+        "z_max": 1.8389060497283936
+      },
+      "labels": {
+        "0": {
+          "name": "fruit",
+          "count": 6667,
+          "percentage": 1.5608794491619666
+        },
+        "1": {
+          "name": "tree",
+          "count": 190562,
+          "percentage": 44.61441571789451
+        },
+        "2": {
+          "name": "background",
+          "count": 229902,
+          "percentage": 53.824704832943524
+        }
+      }
+    },
+    {
+      "filename": "sfm4_seg_ascii.ply",
+      "total_points": 1331410,
+      "volume_m3": 7.068299718484813,
+      "density_points_per_m3": 188363.54611818952,
+      "bbox": {
+        "x_min": -0.9578930139541626,
+        "x_max": 1.827280044555664,
+        "y_min": -0.47874701023101807,
+        "y_max": 1.2380919456481934,
+        "z_min": 0.27119699120521545,
+        "z_max": 1.7493970394134521
+      },
+      "labels": {
+        "0": {
+          "name": "fruit",
+          "count": 1331410,
+          "percentage": 100.0
+        }
+      }
+    },
+    {
+      "filename": "sfm5_seg.ply",
+      "total_points": 433306,
+      "volume_m3": 6.554293661544487,
+      "density_points_per_m3": 66110.25113847181,
+      "bbox": {
+        "x_min": -1.1198920011520386,
+        "x_max": 1.3530499935150146,
+        "y_min": -0.2819269895553589,
+        "y_max": 0.9637669920921326,
+        "z_min": 0.43619099259376526,
+        "z_max": 2.563843011856079
+      },
+      "labels": {
+        "0": {
+          "name": "fruit",
+          "count": 3929,
+          "percentage": 0.9067495026609371
+        },
+        "1": {
+          "name": "tree",
+          "count": 130209,
+          "percentage": 30.050126238731984
+        },
+        "2": {
+          "name": "background",
+          "count": 299168,
+          "percentage": 69.04312425860708
+        }
+      }
+    },
+    {
+      "filename": "sfm6_seg.ply",
+      "total_points": 268228,
+      "volume_m3": 4.683346026945712,
+      "density_points_per_m3": 57272.72733143048,
+      "bbox": {
+        "x_min": -1.0392160415649414,
+        "x_max": 0.9984279870986938,
+        "y_min": -0.51385498046875,
+        "y_max": 0.4558660089969635,
+        "z_min": 0.3545219898223877,
+        "z_max": 2.724700927734375
+      },
+      "labels": {
+        "0": {
+          "name": "fruit",
+          "count": 3008,
+          "percentage": 1.1214340039071238
+        },
+        "1": {
+          "name": "tree",
+          "count": 105061,
+          "percentage": 39.168543179682956
+        },
+        "2": {
+          "name": "background",
+          "count": 160159,
+          "percentage": 59.710022816409925
+        }
+      }
+    },
+    {
+      "filename": "sfm7_seg.ply",
+      "total_points": 643008,
+      "volume_m3": 5.019264743454493,
+      "density_points_per_m3": 128108.00642435365,
+      "bbox": {
+        "x_min": -0.9553070068359375,
+        "x_max": 1.1831719875335693,
+        "y_min": -0.24304699897766113,
+        "y_max": 0.9913120269775391,
+        "z_min": 0.4094089865684509,
+        "z_max": 2.3108971118927
+      },
+      "labels": {
+        "0": {
+          "name": "fruit",
+          "count": 5731,
+          "percentage": 0.8912797352443516
+        },
+        "1": {
+          "name": "tree",
+          "count": 233524,
+          "percentage": 36.3174330645964
+        },
+        "2": {
+          "name": "background",
+          "count": 403753,
+          "percentage": 62.79128720015925
+        }
+      }
+    }
+  ]
+}

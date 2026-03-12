@@ -1,0 +1,41 @@
+========================================
+【测试模式】升级GPU环境配置脚本
+========================================
+
+⚠️  这是测试版本，不会修改你的环境
+⚠️  只会检查命令的可行性
+
+【当前问题】
+────────────────────────────────────────
+  当前环境: TensorFlow 1.11.0 + CUDA 9.0
+  你的显卡: RTX 4060 (需要CUDA 10.0+)
+  问题: CUDA版本太旧，不支持RTX 4060
+
+【解决方案】
+────────────────────────────────────────
+  升级到: TensorFlow 1.15.0 + CUDA 10.0
+  这是RandLA-Net官方推荐配置
+  完全兼容RTX 4060显卡
+========================================
+
+自动开始测试...
+
+========================================
+测试1: 检查conda环境是否存在
+========================================
+D:\Anaconda\lib\site-packages\conda\base\context.py:198: FutureWarning: Adding 'defaults' to channel list implicitly is deprecated and will be removed in 25.9. 
+
+To remove this warning, please choose a default channel explicitly with conda's regular configuration system, e.g. by adding 'defaults' to the list of channels:
+
+  conda config --add channels defaults
+
+For more information see https://docs.conda.io/projects/conda/en/stable/user-guide/configuration/use-condarc.html
+
+  deprecated.topic(
+randlanet              D:\Anaconda\envs\randlanet
+✓ randlanet环境存在
+
+========================================
+测试2: 检查conda命令是否可用
+========================================
+conda 25.3.1
